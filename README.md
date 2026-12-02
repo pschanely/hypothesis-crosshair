@@ -56,8 +56,12 @@ pytest . --hypothesis-profile=crosshair
 ## Changelog
 
 ### Next Version
-* Support the upcoming CrossHair release (after 0.0.113). Without this update,
-  most tests will fail with nondeterminism errors under that release.
+* Nothing yet!
+
+### 0.0.33
+* Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).
+  Without this update, most tests will fail with nondeterminism errors under
+  newer CrossHair releases.
 * Drop support for Python 3.9, and add support for Python 3.15.
 
 ### 0.0.32

@@ -59,8 +59,10 @@ pytest . --hypothesis-profile=crosshair
 * Nothing yet!
 
 ### 0.0.33
-* Require `crosshair-tool>=0.0.114`, and adapt to its new `detach_path`
-  signature.
+* Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).
+  Without this update, most tests will fail with nondeterminism errors under
+  newer CrossHair releases.
+* Drop support for Python 3.9, and add support for Python 3.15.
 
 ### 0.0.32
 * Follow the probability `p` that Hypothesis passes to `draw_boolean`, instead

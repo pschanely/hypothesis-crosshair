@@ -58,6 +58,10 @@ pytest . --hypothesis-profile=crosshair
 ### Next Version
 * Nothing yet!
 
+### 0.0.33
+* Require `crosshair-tool>=0.0.114`, and adapt to its new `detach_path`
+  signature.
+
 ### 0.0.32
 * Follow the probability `p` that Hypothesis passes to `draw_boolean`, instead
   of CrossHair's default (which favors `False`). Collections drawn by CrossHair

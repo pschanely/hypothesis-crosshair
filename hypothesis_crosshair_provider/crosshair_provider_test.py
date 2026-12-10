@@ -2,6 +2,7 @@ from unittest.mock import patch
 
 import pytest
 from crosshair import smt
+from crosshair.statespace import StateSpace
 from crosshair.util import (
     IgnoreAttempt,
     NotDeterministic,
@@ -28,6 +29,18 @@ def _example_user_code(s_bool, s_int, s_float, s_str, s_bytes):
                 if s_str == "foo":
                     if s_bytes == b"b":
                         raise TargetException
+
+
+@pytest.mark.parametrize("draw_name", ["draw_boolean", "draw_integer"])
+def test_draw_tolerates_premature_realization(draw_name):
+    provider = CrossHairPrimitiveProvider()
+    with (
+        patch.object(StateSpace, "fork_parallel", return_value=True),
+        provider.per_test_case_context_manager(),
+    ):
+        for _ in range(4):  # nested spans bias integer draws
+            provider.span_start(0)
+        assert type(getattr(provider, draw_name)()) in (bool, int)
 
 
 def test_basic_loop():

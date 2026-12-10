@@ -333,6 +333,8 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
         self._hypothesis_draws.append(symbolic)
 
     def _bias_towards_value(self, symbolic, value, probability=0.5):
+        if not isinstance(symbolic, CrossHairValue):
+            return  # CrossHair may realize a fresh symbolic right away
         context_statespace().smt_fork(
             symbolic.var == value,
             desc="bias_towards_shrunken",

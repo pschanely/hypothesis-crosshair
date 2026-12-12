@@ -341,6 +341,16 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             probability_true=probability,
         )
 
+    def _make_hinted_symbolic(self, typ):
+        symbolic = proxy_for_type(
+            typ,
+            self._next_name(typ.__name__),
+            allow_subtypes=False,
+            allow_premature_realization=not self._choice_hints_queue,
+        )
+        self._apply_next_hint(symbolic)
+        return symbolic
+
     def _apply_next_hint(self, symbolic):
         if self._choice_hints_queue:
             value = self._choice_hints_queue.pop()
@@ -368,10 +378,7 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             return True
         with NoTracing():
             if self.doublecheck_inputs is None:
-                symbolic = proxy_for_type(
-                    bool, self._next_name("bool"), allow_subtypes=False
-                )
-                self._apply_next_hint(symbolic)
+                symbolic = self._make_hinted_symbolic(bool)
                 span_depth = self.span_tracker.depth()
                 if span_depth >= 4:
                     p = min(p, 2 / (span_depth + 2))
@@ -396,10 +403,7 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             if forced is not None:
                 return forced
             if self.doublecheck_inputs is None:
-                symbolic = proxy_for_type(
-                    int, self._next_name("int"), allow_subtypes=False
-                )
-                self._apply_next_hint(symbolic)
+                symbolic = self._make_hinted_symbolic(int)
                 span_depth = self.span_tracker.depth()
                 if span_depth >= 4:
                     self._bias_towards_value(
@@ -440,10 +444,7 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             if forced is not None:
                 return forced
             if self.doublecheck_inputs is None:
-                symbolic = proxy_for_type(
-                    float, self._next_name("float"), allow_subtypes=False
-                )
-                self._apply_next_hint(symbolic)
+                symbolic = self._make_hinted_symbolic(float)
             else:
                 return self._replayed_draw(float)
         if math.isnan(symbolic):
@@ -526,10 +527,7 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             if forced is not None:
                 return forced
             if self.doublecheck_inputs is None:
-                symbolic = proxy_for_type(
-                    bytes, self._next_name("bytes"), allow_subtypes=False
-                )
-                self._apply_next_hint(symbolic)
+                symbolic = self._make_hinted_symbolic(bytes)
             else:
                 return self._replayed_draw(bytes)
         mylen = len(symbolic)

@@ -56,7 +56,10 @@ pytest . --hypothesis-profile=crosshair
 ## Changelog
 
 ### Next Version
-* Nothing yet!
+* Require `crosshair-tool>=0.0.119`.
+* Warm-started (corpus-seeded) iterations replay their seed inputs more
+  faithfully: draws that have a seed value are no longer realized before the
+  seed value is applied, and realization prefers the seed value.
 
 ### 0.0.33
 * Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).

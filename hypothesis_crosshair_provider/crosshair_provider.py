@@ -350,7 +350,7 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
                     f"WARNING: warm-start divergence; could not SMT-assign {repr(value)} to symbolic of type {type(symbolic)}"
                 )
             else:
-                self.constrained_oracle.exprs.append(eq_smt)
+                self.constrained_oracle.prefer(eq_smt)
 
     def draw_boolean(
         self,

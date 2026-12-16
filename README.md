@@ -56,7 +56,10 @@ pytest . --hypothesis-profile=crosshair
 ## Changelog
 
 ### Next Version
-* Nothing yet!
+* Give every test case the same time budget for realizing its values afterward.
+  Previously, only the first test case in a run had its timeouts extended for
+  realization. This matters with CrossHair releases that enforce the path
+  timeout during realization.
 
 ### 0.0.33
 * Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).

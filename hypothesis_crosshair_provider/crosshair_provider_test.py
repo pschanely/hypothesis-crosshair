@@ -106,6 +106,22 @@ def test_post_run_value_export():
     assert type(provider.realize([s_int])[0]) is int
 
 
+def test_post_run_realization_extends_timeouts_once_per_test_case():
+    provider = CrossHairPrimitiveProvider()
+    for _ in range(2):
+        with provider.per_test_case_context_manager():
+            s_int = provider.draw_integer()
+            if s_int > 10:
+                pass
+        space = provider._previous_space
+        deadline = space.execution_deadline
+        provider.realize(s_int)
+        extended_deadline = space.execution_deadline
+        assert extended_deadline >= deadline + 30
+        provider.realize(s_int)
+        assert space.execution_deadline == extended_deadline
+
+
 def test_post_run_decisions_do_not_grow_the_search_tree():
     provider = CrossHairPrimitiveProvider()
     # There should only be one real branch; so it will take 2 iterations to exhaust

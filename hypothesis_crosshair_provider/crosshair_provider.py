@@ -551,11 +551,13 @@ class CrossHairPrimitiveProvider(PrimitiveProvider):
             else:
                 with self.post_test_case_context_manager():
                     maybe_space = optional_context_statespace()
-                    if maybe_space and not getattr(self, "_extended_timeouts", False):
+                    if maybe_space and not getattr(
+                        maybe_space, "_hypothesis_extended_timeouts", False
+                    ):
                         maybe_space.extend_timeouts(
                             constant_factor=30.0, smt_multiple=10.0
                         )
-                        self._extended_timeouts = True
+                        maybe_space._hypothesis_extended_timeouts = True
 
                     return deep_realize(value)
         except (

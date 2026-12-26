@@ -56,11 +56,14 @@ pytest . --hypothesis-profile=crosshair
 ## Changelog
 
 ### Next Version
-* Discard a test case when a replayed value does not answer the draw asking
-  for it. During concrete double-check replay, a value was accepted on its
-  type alone, so a replay whose draws had shifted could hand an out-of-bounds
-  value to a strategy. It then surfaced as an error inside the strategy or the
-  code under test, with nothing to indicate it came from the backend.
+* Nothing yet!
+
+### 0.0.34
+* Fix spurious test failures caused by values that your strategy cannot produce.
+  For example, `st.floats().filter(partial(operator.le, 0))` could produce
+  `nan`, and passing an `st.datetimes()` value to C code (such as pydantic's
+  validators) could raise an `IndexError` inside Hypothesis. These sometimes
+  surfaced as a `FlakyBackendFailure`.
 
 ### 0.0.33
 * Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).

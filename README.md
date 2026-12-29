@@ -60,6 +60,17 @@ pytest . --hypothesis-profile=crosshair
 * Warm-started (corpus-seeded) iterations replay their seed inputs more
   faithfully: draws that have a seed value are no longer realized before the
   seed value is applied, and realization prefers the seed value.
+* Give every test case the same time budget for realizing its values afterward.
+  Previously, only the first test case in a run had its timeouts extended for
+  realization. This matters with CrossHair releases that enforce the path
+  timeout during realization.
+
+### 0.0.34
+* Fix spurious test failures caused by values that your strategy cannot produce.
+  For example, `st.floats().filter(partial(operator.le, 0))` could produce
+  `nan`, and passing an `st.datetimes()` value to C code (such as pydantic's
+  validators) could raise an `IndexError` inside Hypothesis. These sometimes
+  surfaced as a `FlakyBackendFailure`.
 
 ### 0.0.33
 * Support CrossHair 0.0.114 and later, and require it (`crosshair-tool>=0.0.114`).

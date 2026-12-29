@@ -56,6 +56,10 @@ pytest . --hypothesis-profile=crosshair
 ## Changelog
 
 ### Next Version
+* Require `crosshair-tool>=0.0.119`.
+* Warm-started (corpus-seeded) iterations replay their seed inputs more
+  faithfully: draws that have a seed value are no longer realized before the
+  seed value is applied, and realization prefers the seed value.
 * Give every test case the same time budget for realizing its values afterward.
   Previously, only the first test case in a run had its timeouts extended for
   realization. This matters with CrossHair releases that enforce the path
